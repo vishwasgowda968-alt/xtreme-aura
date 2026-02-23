@@ -1,0 +1,238 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Xtreme Aura</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0f0f0f;color:white;scroll-behavior:smooth;}
+
+/* HEADER */
+header{
+display:flex;justify-content:space-between;align-items:center;
+padding:20px 8%;background:rgba(0,0,0,0.85);
+backdrop-filter:blur(12px);position:fixed;width:100%;z-index:1000;
+}
+.logo{
+font-size:28px;font-weight:700;
+background:linear-gradient(45deg,gold,orange);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+from{text-shadow:0 0 10px gold;}
+to{text-shadow:0 0 25px orange;}
+}
+nav a{color:white;text-decoration:none;margin-left:25px;font-weight:500;}
+nav a:hover{color:gold;}
+
+section{padding:120px 8%;}
+
+/* HERO */
+.hero{
+height:100vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center;
+background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+url('https://images.unsplash.com/photo-1521334884684-d80222895322') center/cover no-repeat;
+}
+.hero h1{font-size:55px;}
+.hero p{margin:20px 0;opacity:0.8;}
+
+/* PRODUCTS */
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+.card{
+background:rgba(255,255,255,0.05);
+padding:20px;border-radius:20px;text-align:center;
+transition:0.4s;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+.card:hover{transform:scale(1.05);}
+.card img{width:100%;border-radius:15px;}
+.price{color:gold;margin:12px 0;font-size:18px;font-weight:600;}
+.buy-btn{
+display:inline-block;
+background:linear-gradient(45deg,gold,orange);
+color:black;padding:10px 22px;
+border-radius:30px;text-decoration:none;font-weight:600;
+transition:0.3s;
+}
+.buy-btn:hover{transform:scale(1.1);}
+
+/* PAYMENT */
+.payment-box{
+text-align:center;background:rgba(255,255,255,0.05);
+padding:40px;border-radius:25px;max-width:600px;margin:auto;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* CONTACT */
+#contact{
+background:#ffffff;
+color:#111;
+}
+#contact h2{color:#111;}
+
+.contact-container{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.contact-card{
+background:#f5f5f5;
+padding:25px 40px;
+border-radius:20px;
+text-align:center;
+transition:0.4s;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+text-decoration:none;
+color:#111;
+display:block;
+width:220px;
+}
+
+.contact-card:hover{
+transform:translateY(-8px);
+background:linear-gradient(45deg,gold,orange);
+color:black;
+}
+
+.contact-card i{
+font-size:28px;
+margin-bottom:10px;
+display:block;
+}
+
+/* FOOTER */
+footer{text-align:center;padding:25px;background:black;color:white;}
+
+.whatsapp{
+position:fixed;bottom:20px;right:20px;
+background:#25D366;color:white;
+padding:15px;border-radius:50%;
+text-decoration:none;font-size:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+@media(max-width:768px){
+.hero h1{font-size:32px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Xtreme Aura</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#payment">Payment</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section id="home" class="hero">
+<h1>Own The Street. Own The Aura.</h1>
+<p>Premium Fashion 2026 Collection</p>
+</section>
+
+<section id="products">
+<h2 style="text-align:center;margin-bottom:40px;">Featured Collection</h2>
+<div class="products">
+
+<%
+String[][] products = {
+{"x pulse","350","x pulse.jpg"},
+{"Street Oversize","650","https://images.unsplash.com/photo-1503342217505-b0a15ec3261c"},
+{"Premium Aura Drop","850","https://images.unsplash.com/photo-1490481651871-ab68de25d43d"},
+{"Classic White Tee","500","https://images.unsplash.com/photo-1512436991641-6745cdb1723f"}
+};
+
+for(int i=0;i<products.length;i++){
+%>
+
+<div class="card">
+<img src="<%= products[i][2] %>">
+<h3><%= products[i][0] %></h3>
+<div class="price">₹<%= products[i][1] %></div>
+<a class="buy-btn"
+href="https://wa.me/919743292427?text=I want to buy <%= products[i][0] %>"
+target="_blank">
+Buy Now
+</a>
+</div>
+
+<%
+}
+%>
+
+</div>
+</section>
+
+<section id="payment">
+<h2 style="text-align:center;margin-bottom:40px;">Secure Payment</h2>
+<div class="payment-box">
+<h3>UPI Payment</h3>
+<p>Send to: <b>9035919324.wallet@phonepay</b></p>
+<p>After payment, send screenshot on WhatsApp.</p>
+<img width="300"
+src="scan.jpg">
+</div>
+</section>
+
+<section id="contact">
+<h2 style="text-align:center;margin-bottom:30px;">Contact Us</h2>
+
+<div class="contact-container">
+
+<a href="tel:+919743292427" class="contact-card">
+<i class="fas fa-phone"></i>
+<span>+91 9743292427</span>
+</a>
+
+<a href="mailto:xtremeaura@gmail.com?subject=Customer Inquiry - Xtreme Aura&body=Hi Xtreme Aura,%0D%0A%0D%0AI would like to know more about your products.%0D%0A"
+class="contact-card">
+<i class="fas fa-envelope"></i>
+<span>xtremeaura@gmail.com</span>
+</a>
+
+<a href="https://www.instagram.com/__xtreme_aura__/" 
+target="_blank" class="contact-card">
+<i class="fab fa-instagram"></i>
+<span>@xtremeaura</span>
+</a>
+
+<a href="https://wa.me/919743292427" 
+target="_blank" class="contact-card">
+<i class="fab fa-whatsapp"></i>
+<span>Chat on WhatsApp</span>
+</a>
+
+</div>
+</section>
+
+<footer>
+© 2026 Xtreme Aura | All Rights Reserved
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919743292427" target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+</body>
+</html>
